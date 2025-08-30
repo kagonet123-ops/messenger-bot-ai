@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: messenger-bot-ai
+    env: node
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "node server.js"
+    autoDeploy: true
+    envVars:
+      - key: PAGE_ACCESS_TOKEN
+        sync: false
+      - key: APP_SECRET
+        sync: false
+      - key: VERIFY_TOKEN
+        value: "set-a-strong-verify-token"
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GRAPH_API_VERSION
+        value: "v21.0"
+      - key: PORT
+        value: "10000"
+    healthCheckPath: "/"
+    region: frankfurt
